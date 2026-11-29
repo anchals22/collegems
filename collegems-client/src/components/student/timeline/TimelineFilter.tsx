@@ -1,6 +1,6 @@
 import React from "react";
 import { Search, X, RotateCcw, SortAsc, SortDesc } from "lucide-react";
-import { MilestoneCategory, MilestoneStatus } from "../../../types/milestone";
+import type { MilestoneCategory, MilestoneStatus } from "../../../types/milestone";
 
 interface TimelineFilterProps {
   search: string;

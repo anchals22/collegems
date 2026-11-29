@@ -137,7 +137,7 @@ test("Assignment Evaluation Security and Validation API Tests", async (t) => {
 
     assert.strictEqual(res.status, 400);
     assert.strictEqual(res.body.success, false);
-    assert.match(res.body.message, /studentId is required/i);
+    assert.match(res.body.message, /Submission ID is required/i);
   });
 
   await t.test("POST /api/assignment/evaluate/:id should reject evaluation if student has no submission", async () => {
@@ -165,7 +165,7 @@ test("Assignment Evaluation Security and Validation API Tests", async (t) => {
 
     assert.strictEqual(res.status, 400);
     assert.strictEqual(res.body.success, false);
-    assert.match(res.body.message, /Marks must be between 0 and/i);
+    assert.match(res.body.message, /cannot exceed total points/i);
   });
 
   await t.test("POST /api/assignment/evaluate/:id should reject evaluation if marks are negative", async () => {
@@ -179,7 +179,7 @@ test("Assignment Evaluation Security and Validation API Tests", async (t) => {
 
     assert.strictEqual(res.status, 400);
     assert.strictEqual(res.body.success, false);
-    assert.match(res.body.message, /Marks must be between 0 and/i);
+    assert.match(res.body.message, /cannot be negative/i);
   });
 
   await t.test("POST /api/assignment/evaluate/:id should reject evaluation if marks are non-numeric", async () => {
@@ -193,6 +193,6 @@ test("Assignment Evaluation Security and Validation API Tests", async (t) => {
 
     assert.strictEqual(res.status, 400);
     assert.strictEqual(res.body.success, false);
-    assert.match(res.body.message, /Marks must be between 0 and/i);
+    assert.match(res.body.message, /must be a number/i);
   });
 });

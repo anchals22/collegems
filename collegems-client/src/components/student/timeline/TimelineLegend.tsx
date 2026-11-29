@@ -1,5 +1,5 @@
 import React from "react";
-import { MilestoneStatus, MilestoneCategory } from "../../../types/milestone";
+import type { MilestoneStatus, MilestoneCategory } from "../../../types/milestone";
 import {
   UserPlus,
   FileCheck,

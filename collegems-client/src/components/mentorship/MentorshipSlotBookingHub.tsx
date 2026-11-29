@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { CalendarClock, CheckCircle2, Star } from "lucide-react";
-import api from "../api/axios";
-import { extractArray } from "../utils/apiHelpers";
-import MentorAvailabilityPicker from "../components/mentorship/MentorAvailabilityPicker";
-import BookingCalendarModal from "../components/mentorship/BookingCalendarModal";
+import api from "../../api/axios";
+import { extractArray } from "../../utils/apiHelpers";
+import MentorAvailabilityPicker from "./MentorAvailabilityPicker";
+import BookingCalendarModal from "./BookingCalendarModal";
 
 interface BookingRow {
   _id: string;

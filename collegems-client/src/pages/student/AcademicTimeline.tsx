@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { useMilestones } from "../../hooks/useMilestones";
-import { MilestoneFilters } from "../../types/milestone";
+import type { MilestoneFilters } from "../../types/milestone";
 import Timeline from "../../components/student/timeline/Timeline";
 import TimelineFilter from "../../components/student/timeline/TimelineFilter";
 import TimelineLegend from "../../components/student/timeline/TimelineLegend";

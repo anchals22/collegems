@@ -99,7 +99,7 @@ test("Audit Log System", async (t) => {
     assert.ok(responseData, "Response data should not be null");
     assert.strictEqual(responseData.logs.length, 1);
     assert.strictEqual(responseData.logs[0].action, "UPDATE_FEE");
-    assert.strictEqual(responseData.totalLogs, 1);
+    assert.strictEqual(responseData.pagination.totalLogs, 1);
   });
 
   await t.test("Teardown", async () => {

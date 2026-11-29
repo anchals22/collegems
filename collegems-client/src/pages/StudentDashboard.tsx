@@ -31,6 +31,8 @@ import {
   UserCircle,
   User,
   Armchair,
+  Calculator,
+  Radio,
 } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 import api from "../api/axios";
@@ -86,6 +88,7 @@ import UserWorkflows from "../user-components/UserWorkflows";
 import StudentQuizList from "../user-components/StudentQuizList";
 import StudentProfile from "../user-components/StudentProfile";
 import LivePollResponseView from "../student-components/LivePollResponseView";
+import CGPASimulator from "../student-components/CGPASimulator";
 // HOD Components
 import Teachers from "../hod-components/Teachers";
 import { getAcademicLabel } from "../utils/academicLabels";

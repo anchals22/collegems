@@ -1,5 +1,5 @@
 import React from "react";
-import { Milestone } from "../../../types/milestone";
+import type { Milestone } from "../../../types/milestone";
 import TimelineCard from "./TimelineCard";
 import TimelineEmpty from "./TimelineEmpty";
 

@@ -1,5 +1,5 @@
 import api from "./axios";
-import { MilestoneFilters, MilestoneResponse } from "../types/milestone";
+import type { MilestoneFilters, MilestoneResponse } from "../types/milestone";
 
 export const getMilestones = async (filters: MilestoneFilters): Promise<MilestoneResponse> => {
   const params = new URLSearchParams();

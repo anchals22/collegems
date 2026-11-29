@@ -284,7 +284,11 @@ Follow these steps to run a copy of the project locally on your machine.
    ```bash
    pip install -r requirements.txt
    ```
-3. Start the FastAPI server:
+3. Generate the dropout prediction model:
+   ```bash
+   python scripts/train_model.py
+   ```
+4. Start the FastAPI server:
    ```bash
    python main.py
    ```

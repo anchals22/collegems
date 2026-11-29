@@ -46,7 +46,7 @@ const AuditLogs: React.FC = () => {
       });
 
       setLogs(data.logs);
-      setTotalPages(data.totalPages);
+      setTotalPages(data.pagination.totalPages);
     } catch (error) {
       console.error("Error fetching audit logs", error);
     } finally {

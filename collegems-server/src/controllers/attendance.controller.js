@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Attendance from "../models/Attendance.model.js";
 import AttendanceAlert from "../models/AttendanceAlert.model.js";
 import User from "../models/User.model.js";
@@ -81,8 +82,61 @@ export const getMyAttendance = async (req, res) => {
 
 export const getLowAttendance = async (req, res) => {
   try {
-    // Return empty array for now to prevent route crash
-    res.json({ success: true, data: [] });
+    const filter = {};
+
+    if (req.user.role === "student") {
+      filter.student = new mongoose.Types.ObjectId(req.user.id);
+    } else if (req.user.role === "teacher") {
+      const courses = await Course.find({ teacher: req.user.id }).distinct("_id");
+      filter.course = { $in: courses };
+    }
+
+    const data = await Attendance.aggregate([
+      { $match: filter },
+      {
+        $group: {
+          _id: { student: "$student" },
+          totalClasses: { $sum: 1 },
+          presentClasses: {
+            $sum: { $cond: [{ $eq: ["$status", "present"] }, 1, 0] },
+          },
+        },
+      },
+      {
+        $addFields: {
+          percentage: {
+            $multiply: [{ $divide: ["$presentClasses", "$totalClasses"] }, 100],
+          },
+        },
+      },
+      { $match: { percentage: { $lt: 75 } } },
+      {
+        $lookup: {
+          from: User.collection.name,
+          localField: "_id.student",
+          foreignField: "_id",
+          as: "student",
+        },
+      },
+      { $unwind: "$student" },
+      {
+        $project: {
+          _id: 1,
+          student: {
+            _id: "$student._id",
+            name: "$student.name",
+            email: "$student.email",
+            studentId: "$student.studentId",
+          },
+          totalClasses: 1,
+          presentClasses: 1,
+          percentage: 1,
+        },
+      },
+      { $sort: { percentage: 1 } },
+    ]);
+
+    res.json({ success: true, data });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

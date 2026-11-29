@@ -131,7 +131,7 @@ export function DataTable<T extends Record<string, any>>({
     }
   };
 
-  const handleSelectRow = (index: number, row: T) => {
+  const handleSelectRow = (index: number) => {
     const newSelected = new Set(selectedRowIds);
     if (newSelected.has(index)) {
       newSelected.delete(index);
@@ -268,7 +268,7 @@ export function DataTable<T extends Record<string, any>>({
                           type="checkbox" 
                           className="rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 cursor-pointer"
                           checked={isSelected}
-                          onChange={() => handleSelectRow(absoluteIndex, row)}
+                          onChange={() => handleSelectRow(absoluteIndex)}
                         />
                       </td>
                     )}

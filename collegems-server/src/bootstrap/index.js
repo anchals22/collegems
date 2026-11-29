@@ -6,6 +6,8 @@ dotenv.config();
 import app from "../app.js";
 import { connectDB } from "../config/db.js";
 import { startFeeCronJobs, startAnalyticsCronJobs, startLibraryCronJobs, startAttendanceCronJobs } from "../utils/cronJobs.js";
+import { startReminderCron } from "../cron/reminder.cron.js";
+import { startSlaEscalationCron } from "../cron/slaEscalationCron.js";
 
 import { createServer } from "http";
 import { Server } from "socket.io";
@@ -70,6 +72,8 @@ export const initializeApp = () => {
   startAnalyticsCronJobs();
   startLibraryCronJobs();
   startAttendanceCronJobs();
+  startReminderCron();
+  startSlaEscalationCron();
 
   const httpServer = createServer(app);
 

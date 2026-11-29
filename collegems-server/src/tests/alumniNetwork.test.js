@@ -200,6 +200,6 @@ test("Alumni Network & Job Board Tests", async (t) => {
       .set("Authorization", `Bearer ${studentToken}`); // Students can't view applications
 
     assert.strictEqual(res.status, 403);
-    assert.match(res.body.message, /permission/);
+    assert.strictEqual(res.body.error, "AUTH_INSUFFICIENT_PERMISSIONS");
   });
 });

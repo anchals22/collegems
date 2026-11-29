@@ -1,6 +1,6 @@
 import React, { memo } from "react";
 import { Link } from "react-router-dom";
-import { Milestone } from "../../../types/milestone";
+import type { Milestone } from "../../../types/milestone";
 import {
   UserPlus,
   FileCheck,

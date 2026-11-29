@@ -117,5 +117,8 @@ test("Attendance API Edge Cases", async (t) => {
     const low = res.body.data.find((d) => String(d._id.student) === String(student._id));
     assert.ok(low, "Student should appear in low attendance list");
     assert.strictEqual(low.percentage, 50);
+    assert.strictEqual(low.totalClasses, 2);
+    assert.strictEqual(low.presentClasses, 1);
+    assert.strictEqual(String(low.student._id), String(student._id));
   });
 });

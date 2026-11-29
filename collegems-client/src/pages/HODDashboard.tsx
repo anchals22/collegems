@@ -5,7 +5,8 @@ import {
   LayoutGrid, Users, GraduationCap, BookOpen, Building2, FileText,
   Wallet, DollarSign, Calendar, Menu, X, RefreshCw, ChevronRight,
   Bell, Search, UserCircle, LogOut, Settings, CalendarDays,
-  Moon, Sun, Award, Bus, MessageSquare, Activity, Lock, Wrench, Edit, Shuffle // <-- Added Edit here
+  Moon, Sun, Award, Bus, MessageSquare, Activity, Lock, Wrench, Edit, Shuffle,
+  Shield, History,
 } from "lucide-react";
 import api from "../api/axios";
 

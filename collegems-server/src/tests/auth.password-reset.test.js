@@ -8,15 +8,13 @@ import nodemailer from "nodemailer";
 import User from "../models/User.model.js";
 import { comparePassword } from "../utils/hashPassword.js";
 
-const setupMongo = async (t) => {
-  let mongoServer;
+const capturedResetTokens = [];
 
-  t.before(async () => {
-    mongoServer = await MongoMemoryServer.create();
-    await mongoose.connect(mongoServer.getUri());
-    process.env.JWT_SECRET = "testsecret";
-    process.env.JWT_REFRESH_SECRET = "testsecret";
-  });
+const setupMongo = async (t) => {
+  const mongoServer = await MongoMemoryServer.create();
+  await mongoose.connect(mongoServer.getUri());
+  process.env.JWT_SECRET = "testsecret";
+  process.env.JWT_REFRESH_SECRET = "testsecret";
 
   t.after(async () => {
     await mongoose.disconnect();
@@ -37,11 +35,10 @@ test("Forgot password stores a SHA-256 hash of the reset token", async (t) => {
     course: "BCA",
   });
 
-  let rawToken = null;
   mock.method(nodemailer, "createTransport", () => ({
     sendMail: async (mailOptions) => {
       const match = mailOptions.html.match(/token=([^"&]+)/);
-      rawToken = match ? decodeURIComponent(match[1]) : null;
+      if (match) capturedResetTokens.push(decodeURIComponent(match[1]));
       return { messageId: "test" };
     },
   }));
@@ -66,6 +63,7 @@ test("Forgot password stores a SHA-256 hash of the reset token", async (t) => {
 
   const refreshedUser = await User.findById(user._id);
 
+  const rawToken = capturedResetTokens[capturedResetTokens.length - 1];
   assert.ok(rawToken, "the reset email should contain the raw token");
   assert.ok(refreshedUser.resetPasswordToken, "reset token should be stored");
   assert.notStrictEqual(refreshedUser.resetPasswordToken, rawToken, "stored token should not equal the raw token");
@@ -89,15 +87,6 @@ test("Successful password reset clears reset token and updates password", async 
     course: "BCA",
   });
 
-  let rawToken = null;
-  mock.method(nodemailer, "createTransport", () => ({
-    sendMail: async (mailOptions) => {
-      const match = mailOptions.html.match(/token=([^"&]+)/);
-      rawToken = match ? decodeURIComponent(match[1]) : null;
-      return { messageId: "test" };
-    },
-  }));
-
   const { forgotPassword, resetPassword } = await import("../controllers/auth.controller.js");
 
   const forgotReq = { body: { email: user.email } };
@@ -116,7 +105,7 @@ test("Successful password reset clears reset token and updates password", async 
 
   await forgotPassword(forgotReq, forgotRes);
 
-  const createdUser = await User.findById(user._id);
+  const rawToken = capturedResetTokens[capturedResetTokens.length - 1];
   assert.ok(rawToken, "forgot password should create a reset token");
 
   const resetReq = { body: { token: rawToken, password: "NewPassword123!" } };

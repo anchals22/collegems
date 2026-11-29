@@ -87,7 +87,7 @@ const TeacherAnalyticsWidget: React.FC = () => {
                                 dataKey="value"
                                 label={({ name, percent }) =>`${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
                             >
-                                {pieData.map((entry, index) => (
+                                {pieData.map((_, index) => (
                                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                 ))}
                             </Pie>
