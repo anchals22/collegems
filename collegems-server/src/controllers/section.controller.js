@@ -1,7 +1,7 @@
-import User from '../models/user.model.js'; 
-import Attendance from '../models/attendance.model.js';
-import Timetable from '../models/timetable.model.js';
-import Class from '../models/classes.model.js'; 
+import User from '../models/User.model.js';
+import Attendance from '../models/Attendance.model.js';
+import Timetable from '../models/Timetable.model.js';
+import Class from '../models/Classes.model.js';
 
 export const bulkRenameSections = async (req, res) => {
     // Removed transaction session start

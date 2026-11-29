@@ -1,4 +1,4 @@
-import User from "../models/user.model.js"; // Ensure this matches your exact filename
+import User from "../models/User.model.js";
 import Reminder from "../models/Reminder.model.js";
 
 // Fetch users missing required fields (Expected Behavior: Show pending users)
