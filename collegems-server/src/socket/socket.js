@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import logger from "../utils/logger.js";
 import { initializeStudyGroupSockets } from "./studyGroupSocket.js";
 import { initializeProctoringSockets } from "./proctoringSocket.js";
-import { allowedOrigins } from "../config/cors.js";
+import { isAllowedOrigin } from "../config/cors.js";
 
 // Store active users in memory
 const activeUsers = new Map();
@@ -18,7 +18,7 @@ const configureSocketIO = (httpServer, app) => {
   const io = new Server(httpServer, {
     cors: {
       origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) {
+        if (isAllowedOrigin(origin)) {
           callback(null, true);
         } else {
           callback(new Error("Not allowed by CORS"));

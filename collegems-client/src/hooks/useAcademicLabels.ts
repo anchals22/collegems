@@ -1,15 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
 import { DEFAULT_ACADEMIC_LABELS } from "../constants/academicLabels";
+import api from "../api/axios";
 
 const fetchAcademicLabels = async () => {
-    const token = localStorage.getItem("token");
-
-    const { data } = await axios.get("/api/settings", {
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-    });
+    const { data } = await api.get("/settings");
 
     return {
         ...DEFAULT_ACADEMIC_LABELS,

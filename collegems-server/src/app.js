@@ -63,7 +63,7 @@ import { errorHandler } from "./middlewares/errorHandler.middleware.js";
 import tenantResolver from "./middlewares/tenantResolver.js";
 import log from "./utils/logger.js";
 import cookieParser from "cookie-parser";
-import { allowedOrigins } from "./config/cors.js";
+import { isAllowedOrigin } from "./config/cors.js";
 const app = express();
 app.set("query parser", "extended");
 
@@ -72,7 +72,7 @@ app.use(cookieParser());
 // Middlewares
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (isAllowedOrigin(origin)) {
       callback(null, true);
     } else {
       callback(new Error("Not allowed by CORS"));

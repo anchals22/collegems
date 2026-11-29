@@ -15,7 +15,7 @@ import jwt from "jsonwebtoken";
 import { execSync } from "child_process";
 import { initializeStudyGroupSockets } from "../socket/studyGroupSocket.js";
 import { initializeLivePollSockets } from "../socket/livePollSocket.js";
-import { allowedOrigins } from "../config/cors.js";
+import { isAllowedOrigin } from "../config/cors.js";
 import { registerProcessErrorHandlers } from "../utils/processErrorHandlers.js";
 import helmet from "helmet";
 
@@ -80,7 +80,7 @@ export const initializeApp = () => {
   const io = new Server(httpServer, {
     cors: {
       origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) {
+        if (isAllowedOrigin(origin)) {
           callback(null, true);
         } else {
           callback(new Error("Not allowed by CORS"));

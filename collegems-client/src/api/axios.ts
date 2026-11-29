@@ -1,8 +1,14 @@
 import axios from "axios";
 
+const configuredBackendUrl =
+  import.meta.env.VITE_BACKEND_URL || "http://localhost:5000/api";
+const backendBaseUrl = configuredBackendUrl.replace(/\/+$/, "");
+const apiBaseUrl = /\/api$/i.test(backendBaseUrl)
+  ? backendBaseUrl
+  : `${backendBaseUrl}/api`;
+
 const api = axios.create({
-  baseURL:
-    import.meta.env.VITE_BACKEND_URL || "http://localhost:5000/api",
+  baseURL: apiBaseUrl,
 });
 
 api.interceptors.request.use((config) => {

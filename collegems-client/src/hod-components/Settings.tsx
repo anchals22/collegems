@@ -71,7 +71,7 @@
 
           const settings = settingsRes.data || {};
           setLabelSettings(
-            labelsRes.data.academicLabels || {
+            labelsRes.data.data?.academicLabels || {
               semester: "Semester",
               faculty: "Faculty",
               department: "Department",

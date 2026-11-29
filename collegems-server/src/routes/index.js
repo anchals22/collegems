@@ -11,6 +11,7 @@ import authRoutes from "./auth.routes.js";
 import mfaRoutes from "./mfa.routes.js";
 import dashboardRoutes from "./dashboard.routes.js";
 import userRoutes from "./user.routes.js";
+import settingsRoutes from "./settings.routes.js";
 import historyRoutes from "./history.routes.js";
 import searchRoutes from "./search.routes.js";
 import facultyAssignmentRoutes from "./facultyAssignment.routes.js";
@@ -163,6 +164,7 @@ authenticatedRouter.use("/scholarships", scholarshipRoutes);
 
 // User & Admin Routes
 authenticatedRouter.use("/users", userRoutes);
+authenticatedRouter.use("/settings", settingsRoutes);
 authenticatedRouter.use("/history", historyRoutes);
 authenticatedRouter.use("/leaves", leaveRoutes);
 authenticatedRouter.use("/teacher-attendance", teacherAttendanceRoutes);
